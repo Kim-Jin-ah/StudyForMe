@@ -1,0 +1,12 @@
+SELECT A.ID
+FROM ECOLI_DATA A
+JOIN ECOLI_DATA B
+ON A.PARENT_ID = B.ID
+JOIN ECOLI_DATA C
+ON B.PARENT_ID = C.ID
+WHERE C.PARENT_ID IS NULL
+ORDER BY A.ID;
+
+-- 풀이전략, 핵심 아이디어
+-- JOIN을 할 때마다 한 세대씩 부모를 거슬러 올라감
+-- 계층구조를 가진 테이터에서는 SELF JOIN 활용
