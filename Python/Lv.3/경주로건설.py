@@ -2,14 +2,14 @@ from collections import deque
 def solution(board):
     n = len(board)
     
-    dx = [-1,1,0,0]
-    dy = [0,0,-1,1]
+    dx = [1,0,0,-1]
+    dy = [0,1,-1,0]
     
     INF = float('inf')
     cost = [[[INF]*4 for _ in range(n)] for _ in range(n)]
     queue = deque()
     
-    for d in range(4):
+    for d in [0,1]:
         cost[0][0][d] = 0
         queue.append((0,0,d,0))
     
