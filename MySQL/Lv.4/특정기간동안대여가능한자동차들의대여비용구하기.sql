@@ -1,0 +1,22 @@
+SELECT
+    C.CAR_ID,
+    C.CAR_TYPE,
+    ROUND(C.DAILY_FEE * 30 * (1 - P.DISCOUNT_RATE / 100)) AS FEE
+FROM CAR_RENTAL_COMPANY_CAR C
+JOIN CAR_RENTAL_COMPANY_DISCOUNT_PLAN P
+    ON C.CAR_TYPE = P.CAR_TYPE
+WHERE C.CAR_TYPE IN ('세단', 'SUV')
+  AND P.DURATION_TYPE = '30일 이상'
+  AND C.CAR_ID NOT IN (
+      SELECT CAR_ID
+      FROM CAR_RENTAL_COMPANY_RENTAL_HISTORY
+      WHERE START_DATE <= '2022-11-30'
+        AND END_DATE >= '2022-11-01'
+  )
+HAVING FEE >= 500000 AND FEE < 2000000
+ORDER BY FEE DESC, C.CAR_TYPE ASC, C.CAR_ID DESC;
+
+-- 풀이전략, 핵심 아이디어
+-- 대여 기간인 2022년 11월 1일~11월 30일에 대여 중인 자동차를 제외 후
+-- 대여 가능한 자동차 중 세단과 SUV의 30일 대여 금액을 할인율에 따라 계산
+-- 대여 기록이 해당 기간과 겹치는지 판단하는 조건 설정이 가장 중요
