@@ -27,4 +27,4 @@ def solution(user_id, banned_id):
 
 ## 풀이전략, 핵심 아이디어
 # dfs와 백트래킹, 중복 조합 제거를 이해하는 것이 핵심
-# dfs 문제 더 연습하기
+# dfs 활용 문제 더 연습하기
