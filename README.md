@@ -54,5 +54,5 @@ Python,Java,MySQL 공부 기록
 - 16/18
 - 수학적으로 접근해야 하는 문제 제외하고, 16문제 풀이 완료
 
-**[solvesql] Level.3 진행중**
+**[solvesql] Level.2 진행중**
 
