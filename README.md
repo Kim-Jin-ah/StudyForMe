@@ -2,6 +2,9 @@
 Python,Java,MySQL 공부 기록
 (@표시는 다시 볼 문제)
 
+## 복습 기록
+- [Python Lv.2 복습 기록](Python/Lv2/00_Lv.2복습_README.md)
+
 # 구조(Python,Java)
 - Lv0: 기초
 - Lv1: 완전탐색 / 정렬 / 구현
